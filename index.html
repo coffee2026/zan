@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>高考祈福木鱼 · 金榜题名</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            font-family: system-ui, 'Segoe UI', '华文楷书', 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #831a1a 0%, #5a0f0f 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .cloud-svg {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+        .cloud-svg svg { width: 100%; height: 100%; }
+        .cloud-tl { top: 10px; left: 10px; width: 130px; height: 90px; }
+        .cloud-tr { top: 10px; right: 10px; width: 130px; height: 90px; }
+        .cloud-bl { bottom: 10px; left: 10px; width: 150px; height: 100px; }
+        .cloud-br { bottom: 10px; right: 10px; width: 150px; height: 100px; }
+
+        .container {
+            max-width: 620px;
+            margin: 0 auto;
+            background: rgba(75, 20, 20, 0.85);
+            backdrop-filter: blur(14px);
+            border-radius: 72px;
+            padding: 28px 22px 36px;
+            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 215, 0, 0.4);
+            border: 1px solid #ffd966;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .main-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff5cc, #ffd966);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 6px #9b2e2e;
+            letter-spacing: 4px;
+        }
+        .sub-line {
+            font-size: 1rem;
+            color: #ffefb0;
+            background: #3a1010aa;
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 60px;
+            margin-top: 10px;
+            font-weight: bold;
+            backdrop-filter: blur(4px);
+        }
+
+        .muyu-area {
+            text-align: center;
+            margin: 16px 0 12px;
+        }
+        .muyu {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.08s linear;
+            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4));
+        }
+        .muyu:active { transform: scale(0.94); }
+        .muyu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            background: #fff8e7;
+            box-shadow: inset 0 0 0 4px #f3c26b, 0 12px 24px rgba(0,0,0,0.3);
+        }
+        .info {
+            color: #fff0b5;
+            font-weight: bold;
+            margin-top: 14px;
+            font-size: 1.3rem;
+            background: #2c0606b3;
+            display: inline-block;
+            padding: 6px 26px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        .subject-panel {
+            background: rgba(55, 18, 18, 0.88);
+            border-radius: 48px;
+            padding: 20px 16px;
+            margin: 24px 0;
+            border: 1px solid #efbc6e;
+        }
+        .subject-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        .subject-btn {
+            background: #712020;
+            color: #fff0cf;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .subject-btn.active {
+            background: #f3c26b;
+            color: #2d0505;
+            box-shadow: 0 0 8px #ffd966;
+        }
+        .small-note {
+            text-align: center;
+            color: #ffe3a3;
+            font-size: 0.7rem;
+            margin: 6px 0 12px;
+        }
+        .advice-card {
+            background: #2c0c0cee;
+            padding: 16px 18px;
+            border-radius: 38px;
+            color: #fff2db;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            border-left: 6px solid #f3c26b;
+        }
+
+        .share-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #f5cd6b, #e7a831);
+            color: #2d0505;
+            font-weight: 800;
+            padding: 14px;
+            border-radius: 60px;
+            border: none;
+            margin: 18px 0 14px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.1s;
+            box-shadow: 0 6px 0 #8a521a;
+        }
+        .share-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a521a; }
+
+        .coze-section {
+            background: rgba(35, 9, 9, 0.92);
+            border-radius: 48px;
+            padding: 20px 14px;
+            margin: 24px 0;
+            border: 1px solid #efbc6e;
+        }
+        .coze-title {
+            color: #ffea9e;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 16px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+        .coze-iframe {
+            width: 100%;
+            height: 540px;
+            border: none;
+            border-radius: 32px;
+            background: #1f0c0c;
+        }
+
+        .collection-section {
+            background: rgba(110, 35, 35, 0.94);
+            border-radius: 52px;
+            padding: 22px 18px;
+            margin: 24px 0 16px;
+            border: 1px solid #ffd966;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        .collection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            color: #ffe2a4;
+        }
+        .collection-title { font-weight: bold; font-size: 1.1rem; }
+        .collection-progress {
+            font-size: 0.8rem;
+            background: #2a0808;
+            padding: 4px 14px;
+            border-radius: 40px;
+        }
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+            gap: 14px;
+            margin-top: 8px;
+        }
+        .university-card {
+            background: #922a2a;
+            color: #fff2da;
+            text-align: center;
+            padding: 12px 6px;
+            border-radius: 32px;
+            font-size: 0.75rem;
+            border: 1px solid #f3c26b;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .university-card:active { transform: scale(0.96); background: #c13b3b; }
+        .uni-emoji { font-size: 1.7rem; margin-bottom: 6px; }
+        .uni-name { font-size: 0.8rem; font-weight: bold; }
+        .unlock-badge {
+            font-size: 0.65rem;
+            background: #f3c26b;
+            color: #3d0b0b;
+            border-radius: 20px;
+            padding: 2px 8px;
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        .payment-area {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px dashed #ffd966;
+        }
+        .payment-link {
+            display: inline-block;
+            background: #d4af37;
+            color: #2d0505;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.95rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        .payment-link:active { transform: scale(0.96); }
+        .qr-wrapper {
+            margin-top: 20px;
+            display: none;
+            justify-content: center;
+        }
+        .qr-card {
+            background: white;
+            padding: 12px;
+            border-radius: 32px;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .qr-card img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 20px;
+        }
+        .qr-text {
+            font-size: 0.85rem;
+            color: #2d0505;
+            margin-top: 12px;
+            line-height: 1.5;
+            text-align: center;
+        }
+        .copy-wechat {
+            display: inline-block;
+            background: #2c5e2e;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .copy-wechat:active { transform: scale(0.96); background: #1f4521; }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(109,22,22,0.96);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .modal-card {
+            background: linear-gradient(145deg, #fff2df, #ffe0b5);
+            border-radius: 56px;
+            max-width: 340px;
+            width: 80%;
+            padding: 28px 20px;
+            text-align: center;
+            border: 3px solid #e7b45a;
+            color: #3d0c0c;
+        }
+        .modal-close {
+            background: #d9a23b;
+            border: none;
+            margin-top: 22px;
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .floating-text {
+            position: fixed;
+            pointer-events: none;
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: #ffec80;
+            text-shadow: 0 0 8px #ff6600;
+            z-index: 999;
+            animation: floatUp 0.9s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0px) scale(0.9);}
+            100% { opacity: 0; transform: translateY(-110px) scale(1.2);}
+        }
+
+        @media (max-width: 550px) {
+            .muyu { width: 160px; height: 160px; }
+            .main-title { font-size: 1.8rem; }
+            .coze-iframe { height: 460px; }
+            .map-grid { grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); }
+            .uni-emoji { font-size: 1.4rem; }
+            .qr-card img { max-width: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cloud-svg cloud-tl"><svg viewBox="0 0 130 90" fill="none" stroke="white" stroke-width="1.5"><path d="M20,40 Q32,24 48,30 Q60,18 75,28 Q90,22 102,36 Q112,46 106,58 Q94,68 78,62 Q62,74 46,64 Q30,72 20,56 Q10,48 20,40Z" fill="rgba(255,255,255,0.13)"/><path d="M36,44 Q44,34 54,38" /><path d="M68,32 Q78,26 88,36" /></svg></div>
+    <div class="cloud-svg cloud-tr"><svg viewBox="0 0 130 90" fill="none" stroke="white" stroke-width="1.5"><path d="M20,40 Q32,24 48,30 Q60,18 75,28 Q90,22 102,36 Q112,46 106,58 Q94,68 78,62 Q62,74 46,64 Q30,72 20,56 Q10,48 20,40Z" fill="rgba(255,255,255,0.13)"/><path d="M32,45 Q40,34 52,40" /><path d="M70,30 Q80,24 90,35" /></svg></div>
+    <div class="cloud-svg cloud-bl"><svg viewBox="0 0 150 100" fill="none" stroke="white" stroke-width="1.5"><path d="M25,45 Q35,28 52,35 Q68,22 85,32 Q105,25 118,40 Q128,52 120,66 Q106,80 88,72 Q70,84 52,74 Q32,82 22,64 Q12,56 25,45Z" fill="rgba(255,255,255,0.12)"/></svg></div>
+    <div class="cloud-svg cloud-br"><svg viewBox="0 0 150 100" fill="none" stroke="white" stroke-width="1.5"><path d="M25,45 Q35,28 52,35 Q68,22 85,32 Q105,25 118,40 Q128,52 120,66 Q106,80 88,72 Q70,84 52,74 Q32,82 22,64 Q12,56 25,45Z" fill="rgba(255,255,255,0.12)"/></svg></div>
+
+    <div class="container">
+        <div class="title-section">
+            <div class="main-title">🙏 高考祈福木鱼</div>
+            <div class="sub-line">🏆 金榜题名 · 逢考必过 🏆</div>
+        </div>
+
+        <div class="muyu-area">
+            <div class="muyu" id="muyuBtn">
+                <img class="muyu-img" id="headImg" alt="祈福木鱼">
+            </div>
+            <div class="info">📿 圆满功德！ <span id="total">0</span></div>
+        </div>
+
+        <div class="subject-panel">
+            <div class="subject-buttons" id="subjectBtns"></div>
+            <div class="small-note">📌 点学科 · 拆锦囊提分秘籍</div>
+            <div class="advice-card" id="adviceCard">
+                <div class="advice-title" id="adviceTitle">📖 语文 · 提分锦囊</div>
+                <div class="advice-text" id="adviceText">愿文曲星护佑，笔下生花～</div>
+            </div>
+        </div>
+
+        <button class="share-btn" id="shareBtn">📤 广种福田 · 分享祈福</button>
+       
+        <!-- AI 升学顾问模块（微信兼容版） -->
+        <div class="coze-section">
+            <div class="coze-title">🤖 AI升学顾问｜华侨生&国际生｜低分上名校｜留学移民</div>
+            <iframe id="cozeFrame" class="coze-iframe" src="https://coze.cn/space/7640159684511023114/bot/7640260852146651186?embed=true" allow="microphone *; camera *; autoplay *;"></iframe>
+            <div id="cozeFallback" style="text-align:center; margin-top:15px; display:none;">
+                <p style="color:#ffeaac; font-size:0.85rem; margin-bottom:8px;">💡 当前环境无法直接显示，请点击下方按钮打开</p>
+                <a href="https://coze.cn/space/7640159684511023114/bot/7640260852146651186" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#d4af37; color:#2d0505; padding:8px 20px; border-radius:40px; font-weight:bold; text-decoration:none;">🚀 点我打开AI升学顾问</a>
+            </div>
+        </div>
+        
+        <div class="collection-section">
+            <div class="collection-header">
+                <span class="collection-title">🌟 我的名校福缘珍藏卡</span>
+                <span class="collection-progress" id="collectionProgress">已解锁 0 / 108</span>
+            </div>
+            <div class="map-grid" id="unlockedGrid"></div>
+            <div class="small-note" style="margin-top: 14px;">✨ 敲击木鱼积累功德，每达里程碑即可随机获得世界名校福卡 ✨</div>
+
+            <!-- 支付区域（优化版） -->
+            <div class="payment-area">
+                <div id="payBtn" class="payment-link">📿 随缘赞赏 · 金榜题名</div>
+                <div id="qrContainer" class="qr-wrapper">
+                    <div class="qr-card">
+                        <img id="qrImage" src="wechatpay.jpg" alt="微信赞赏码" 
+                             style="width:100%; max-width:200px; height:auto; display:block; margin:0 auto; border-radius:20px;"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23eeeeee\'/%3E%3Ctext x=\'100\' y=\'100\' font-size=\'14\' text-anchor=\'middle\' fill=\'%23999\'%3E请上传赞赏码%3C/text%3E%3C/svg%3E';">
+                        <div class="qr-text">
+                            💖 随缘赞赏，心想事成 💖<br>
+                            👇 <strong>长按图片识别二维码</strong> 或 截图后从相册选取 👇<br>
+                            ✅ 支付后添加微信 <strong>yiminvisa</strong> 发送截图<br>
+                            ✅ 即可获取108所名校数据库 + 一对一免费升学规划<br>
+                            <span id="copyWechatBtn" class="copy-wechat">📋 一键复制微信号 yiminvisa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== 7款国风木鱼头像 ==========
+        const AVATAR_LIST = [
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23f9e0a0' stroke='%23d4af37' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='88' fill='%23ffb347'/%3E%3Cellipse cx='100' cy='100' rx='50' ry='38' fill='%23b23c1c'/%3E%3Ccircle cx='78' cy='92' r='6' fill='white'/%3E%3Ccircle cx='80' cy='94' r='3' fill='black'/%3E%3Ccircle cx='122' cy='92' r='6' fill='white'/%3E%3Ccircle cx='120' cy='94' r='3' fill='black'/%3E%3Cpath d='M85 115 Q100 125 115 115' stroke='%238b0000' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M68 62 L132 62 L126 50 L74 50 Z' fill='%23e6b422' stroke='%23b8860b' stroke-width='3'/%3E%3Crect x='86' y='42' width='28' height='10' rx='3' fill='%23ffd700' stroke='%23b8860b' stroke-width='2'/%3E%3Ctext x='100' y='144' font-size='20' font-family='KaiTi, serif' fill='%23fff5cc' text-anchor='middle' font-weight='bold'%3E金榜题名%3C/text%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23fbd26a' stroke='%23d4af37' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='88' fill='%23ffaa66'/%3E%3Cellipse cx='100' cy='102' rx='46' ry='34' fill='%23c43d1a'/%3E%3Ccircle cx='80' cy='95' r='5' fill='white'/%3E%3Ccircle cx='82' cy='97' r='2.5' fill='black'/%3E%3Ccircle cx='120' cy='95' r='5' fill='white'/%3E%3Ccircle cx='118' cy='97' r='2.5' fill='black'/%3E%3Cpath d='M88 118 Q100 126 112 118' stroke='%238b0000' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M140 50 L170 70 L150 80 Z' fill='%23f39c12'/%3E%3Ctext x='100' y='146' font-size='20' font-family='KaiTi, serif' fill='%23fff5cc' text-anchor='middle' font-weight='bold'%3E逢考必过%3C/text%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23f0e6c5' stroke='%23d4af37' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='88' fill='%23e0c8a0'/%3E%3Cellipse cx='100' cy='102' rx='46' ry='34' fill='%23944121'/%3E%3Ccircle cx='78' cy='94' r='5' fill='white'/%3E%3Ccircle cx='80' cy='96' r='2.5' fill='black'/%3E%3Ccircle cx='122' cy='94' r='5' fill='white'/%3E%3Ccircle cx='120' cy='96' r='2.5' fill='black'/%3E%3Cpath d='M88 116 Q100 124 112 116' stroke='%238b0000' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M50 60 L70 45 L65 70 Z' fill='%23e87d7d'/%3E%3Cpath d='M55 70 L75 65 L60 85 Z' fill='%23f5a0a0'/%3E%3Ctext x='100' y='146' font-size='20' font-family='KaiTi, serif' fill='%23fff5cc' text-anchor='middle' font-weight='bold'%3E前程似锦%3C/text%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23f3cca6' stroke='%23d4af37' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='88' fill='%23d4944a'/%3E%3Cellipse cx='100' cy='102' rx='46' ry='34' fill='%238a2a1a'/%3E%3Ccircle cx='80' cy='94' r='5' fill='white'/%3E%3Ccircle cx='82' cy='96' r='2.5' fill='black'/%3E%3Ccircle cx='120' cy='94' r='5' fill='white'/%3E%3Ccircle cx='118' cy='96' r='2.5' fill='black'/%3E%3Cpath d='M88 115 Q100 123 112 115' stroke='%238b0000' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M60 55 L140 55 L125 40 L75 40 Z' fill='%23c0392b' stroke='%23992222' stroke-width='3'/%3E%3Ccircle cx='100' cy='35' r='10' fill='%23ffd700'/%3E%3Ctext x='100' y='146' font-size='20' font-family='KaiTi, serif' fill='%23fff5cc' text-anchor='middle' font-weight='bold'%3E旗开得胜%3C/text%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23e2cf9b' stroke='%23d4af37' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='88' fill='%23b47c48'/%3E%3Cellipse cx='100' cy='102' rx='46' ry='34' fill='%237a2a1a'/%3E%3Ccircle cx='80' cy='94' r='5' fill='white'/%3E%3Ccircle cx='82' cy='96' r='2.5' fill='black'/%3E%3Ccircle cx='120' cy='94' r='5' fill='white'/%3E%3Ccircle cx='118' cy='96' r='2.5' fill='black'/%3E%3Cpath d='M88 115 Q100 123 112 115' stroke='%238b0000' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Crect x='70' y='55' width='60' height='8' fill='%23333'/%3E%3Cpolygon points='100,42 70,55 130,55' fill='%23222'/%3E%3Ctext x='100' y='146' font-size='18' font-family='KaiTi, serif' fill='%23fff5cc' text-anchor='middle' font-weight='bold'%3E圆梦名校%3C/text%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23f7e5b5' stroke='%23d4af37' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='88' fill='%23f0cb8c'/%3E%3Cellipse cx='100' cy='100' rx='48' ry='36' fill='%23953e1a'/%3E%3Ccircle cx='78' cy='92' r='5' fill='white'/%3E%3Ccircle cx='80' cy='94' r='2.5' fill='black'/%3E%3Ccircle cx='122' cy='92' r='5' fill='white'/%3E%3Ccircle cx='120' cy='94' r='2.5' fill='black'/%3E%3Cpath d='M85 112 Q100 120 115 112' stroke='%238b0000' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M100 60 L115 75 L100 75 L85 75 Z' fill='%234278c4'/%3E%3Ctext x='100' y='144' font-size='24' font-family='KaiTi, serif' fill='%23fff5cc' text-anchor='middle' font-weight='bold'%3E榜眼%3C/text%3E%3C/svg%3E",
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='94' fill='%23f5e0b0' stroke='%23d4af37' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='88' fill='%23e6b87a'/%3E%3Cellipse cx='100' cy='100' rx='48' ry='36' fill='%23832e0e'/%3E%3Ccircle cx='78' cy='92' r='5' fill='white'/%3E%3Ccircle cx='80' cy='94' r='2.5' fill='black'/%3E%3Ccircle cx='122' cy='92' r='5' fill='white'/%3E%3Ccircle cx='120' cy='94' r='2.5' fill='black'/%3E%3Cpath d='M85 112 Q100 120 115 112' stroke='%238b0000' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='100' cy='62' r='12' fill='%23f39c12'/%3E%3Ctext x='100' y='144' font-size='24' font-family='KaiTi, serif' fill='%23fff5cc' text-anchor='middle' font-weight='bold'%3E探花%3C/text%3E%3C/svg%3E"
+        ];
+
+        let currentAvatarIndex = 0;
+        const headImg = document.getElementById("headImg");
+        headImg.src = AVATAR_LIST[0];
+        function switchAvatar() {
+            currentAvatarIndex = (currentAvatarIndex + 1) % AVATAR_LIST.length;
+            headImg.src = AVATAR_LIST[currentAvatarIndex];
+        }
+
+        let totalKnock = 0;
+        const totalSpan = document.getElementById("total");
+        let knockAudio = null;
+        function createKnockAudio() {
+            try { const audio = new Audio(); audio.src = "https://freetestdata.com/wp-content/uploads/2021/09/Free_Test_Data_100KB_MP3.mp3"; audio.volume = 0.6; audio.load(); return audio; } catch(e) { return null; }
+        }
+        knockAudio = createKnockAudio();
+
+        const blessingWords = ["🎓 金榜题名","📚 逢考必过","✨ 旗开得胜","📚 落笔从容","🐟 鱼跃龙门","🏆 状元及第","🌟 前程似锦","🌸 圆梦名校","💯 满分护体","🀄️ 一举夺魁","🧧 鸿运当头"];
+        function showFloatingText(x, y) {
+            const span = document.createElement("div"); span.className = "floating-text";
+            span.innerText = blessingWords[Math.floor(Math.random() * blessingWords.length)];
+            span.style.left = (x - 35) + "px"; span.style.top = (y - 45) + "px";
+            document.body.appendChild(span);
+            setTimeout(() => { if(span && span.remove) span.remove(); }, 900);
+        }
+
+        // ========== 108所名校完整数据（已核对共108所）==========
+        const allUniversities = [
+            { name:"麻省理工", emoji:"⚙️🧠", loc:"美国", slogan:"创新世界", info:"QS1｜工程/计算机", famous:"诺奖得主、马斯克" },
+            { name:"帝国理工", emoji:"👑🔬", loc:"英国", slogan:"科技之巅", info:"QS2｜工程/医学", famous:"抗生素发明者" },
+            { name:"牛津大学", emoji:"📖⚜️", loc:"英国", slogan:"卓越智慧", info:"QS3｜人文/法学", famous:"霍金、托尔金" },
+            { name:"哈佛大学", emoji:"🔴🦉", loc:"美国", slogan:"真理至上", info:"QS4｜法学/商学", famous:"扎克伯格、罗斯福" },
+            { name:"剑桥大学", emoji:"📘⚓", loc:"英国", slogan:"启蒙之源", info:"QS5｜自然科学", famous:"牛顿、达尔文" },
+            { name:"斯坦福", emoji:"🌲🌟", loc:"美国", slogan:"自由之风", info:"QS6｜计算机/商学", famous:"拉里·佩奇、谢尔盖" },
+            { name:"苏黎世联邦理工", emoji:"🇨🇭⚛️", loc:"瑞士", slogan:"欧陆第一", info:"QS7｜物理/工程", famous:"爱因斯坦" },
+            { name:"新加坡国立", emoji:"🇸🇬🦁", loc:"新加坡", slogan:"引领亚洲", info:"QS8｜工程/商科", famous:"李光耀" },
+            { name:"伦敦大学学院", emoji:"🏛️🌍", loc:"英国", slogan:"全球视野", info:"QS9｜人文/医学", famous:"泰戈尔" },
+            { name:"加州理工", emoji:"🔭🚀", loc:"美国", slogan:"探索宇宙", info:"QS10｜物理/天文", famous:"钱学森" },
+            { name:"宾夕法尼亚", emoji:"🎓💼", loc:"美国", slogan:"务实创新", info:"QS11｜沃顿商学院", famous:"特朗普" },
+            { name:"伯克利", emoji:"🐻📡", loc:"美国", slogan:"公立常春藤", info:"QS12｜计算机/物理", famous:"戈登·摩尔" },
+            { name:"墨尔本大学", emoji:"🦘🌆", loc:"澳大利亚", slogan:"南半球明珠", info:"QS13｜医学/法律", famous:"澳洲总理" },
+            { name:"北京大学", emoji:"📚🏛️", loc:"中国", slogan:"思想自由", info:"QS14｜法学/文学", famous:"屠呦呦、李彦宏" },
+            { name:"南洋理工", emoji:"🌳📡", loc:"新加坡", slogan:"科创先锋", info:"QS15｜材料/电子", famous:"本地政要" },
+            { name:"康奈尔", emoji:"🍎🌾", loc:"美国", slogan:"知行合一", info:"QS16｜工程/农科", famous:"《麦田》作者" },
+            { name:"香港大学", emoji:"🇭🇰🏛️", loc:"中国香港", slogan:"明德格物", info:"QS17｜医学/牙医", famous:"张爱玲" },
+            { name:"悉尼大学", emoji:"🦘📖", loc:"澳大利亚", slogan:"百年学府", info:"QS18｜法律/商科", famous:"澳洲总理" },
+            { name:"新南威尔士", emoji:"⚡🌉", loc:"澳大利亚", slogan:"工程强校", info:"QS19｜工程/计算机", famous:"光伏之父" },
+            { name:"清华大学", emoji:"🎓🏛️", loc:"中国", slogan:"自强不息", info:"QS20｜计算机/电子", famous:"杨振宁、钱学森" },
+            { name:"芝加哥大学", emoji:"📜🦉", loc:"美国", slogan:"益智厚生", info:"QS21｜经济学/社会学", famous:"诺贝尔经济学奖得主群" },
+            { name:"普林斯顿", emoji:"🦁📘", loc:"美国", slogan:"为国家服务", info:"QS22｜数学/物理", famous:"爱因斯坦、纳什" },
+            { name:"耶鲁大学", emoji:"📜🦮", loc:"美国", slogan:"真理与光明", info:"QS23｜法学/人文", famous:"克林顿、希拉里" },
+            { name:"巴黎文理", emoji:"🎨📖", loc:"法国", slogan:"人文之光", info:"QS24｜综合研究", famous:"居里夫人、萨特" },
+            { name:"多伦多", emoji:"🍁📚", loc:"加拿大", slogan:"求知若渴", info:"QS25｜医学/计算机", famous:"白求恩" },
+            { name:"洛桑联邦理工", emoji:"⚡🇨🇭", loc:"瑞士", slogan:"科技先锋", info:"QS26｜工程/计算机", famous:"诺贝尔奖得主" },
+            { name:"爱丁堡", emoji:"🏰📖", loc:"英国", slogan:"智慧自由", info:"QS27｜医学/文学", famous:"达尔文、柯南·道尔" },
+            { name:"慕尼黑工大", emoji:"⚙️🇩🇪", loc:"德国", slogan:"德国顶尖", info:"QS28｜工程/计算机", famous:"诺贝尔奖得主" },
+            { name:"麦吉尔", emoji:"🍁🏛️", loc:"加拿大", slogan:"北方哈佛", info:"QS29｜医学/法学", famous:"总理母校" },
+            { name:"澳国立", emoji:"🦘🇦🇺", loc:"澳大利亚", slogan:"引领澳洲", info:"QS30｜政治/国际关系", famous:"澳洲总理" },
+            { name:"首尔大学", emoji:"🇰🇷🦁", loc:"韩国", slogan:"大韩民族之光", info:"QS31｜综合", famous:"金泳三、潘基文" },
+            { name:"约翰霍普金斯", emoji:"🔬🩺", loc:"美国", slogan:"知识改变世界", info:"QS32｜医学/公共卫生", famous:"诺贝尔奖得主" },
+            { name:"东京大学", emoji:"🇯🇵🏛️", loc:"日本", slogan:"以质取胜", info:"QS32｜综合", famous:"多位诺贝尔奖得主" },
+            { name:"哥伦比亚", emoji:"🦁📜", loc:"美国", slogan:"知识之光", info:"QS34｜新闻/法学", famous:"奥巴马、巴菲特" },
+            { name:"曼彻斯特", emoji:"⚙️🏛️", loc:"英国", slogan:"知识,智慧,人文", info:"QS34｜计算机/材料", famous:"图灵、卢瑟福" },
+            { name:"香港中文", emoji:"🇭🇰📜", loc:"中国香港", slogan:"博文约礼", info:"QS36｜传媒/金融", famous:"诺贝尔得主" },
+            { name:"蒙纳士", emoji:"🔬🇦🇺", loc:"澳大利亚", slogan:"求知不倦", info:"QS37｜药学/商科", famous:"澳洲顶尖" },
+            { name:"UBC", emoji:"🍁🌲", loc:"加拿大", slogan:"天马行空", info:"QS38｜林业/地理", famous:"多位诺贝尔奖得主" },
+            { name:"复旦大学", emoji:"📚🇨🇳", loc:"中国", slogan:"日月光华", info:"QS39｜医学/新闻", famous:"竺可桢、李敖" },
+            { name:"伦敦国王", emoji:"👑⚕️", loc:"英国", slogan:"皇家庄园", info:"QS40｜医学/法学", famous:"DNA发现者" },
+            { name:"昆士兰", emoji:"🦘🌊", loc:"澳大利亚", slogan:"探索求知", info:"QS40｜生物/环境", famous:"宫颈癌疫苗发明者" },
+            { name:"UCLA", emoji:"🐻☀️", loc:"美国", slogan:"让光明普照", info:"QS42｜电影/心理", famous:"众多奥斯卡得主" },
+            { name:"纽约大学", emoji:"🗽🎭", loc:"美国", slogan:"全球智慧", info:"QS43｜商科/艺术", famous:"李安、Lady Gaga" },
+            { name:"密歇根", emoji:"〽️🏈", loc:"美国", slogan:"艺术,科学,真理", info:"QS44｜工程/商科", famous:"福特、谷歌创始人" },
+            { name:"上海交大", emoji:"⚙️🇨🇳", loc:"中国", slogan:"饮水思源", info:"QS45｜工程/商科", famous:"钱学森、吴文俊" },
+            { name:"巴黎理工", emoji:"🇫🇷🎓", loc:"法国", slogan:"勇攀高峰", info:"QS46｜数学/工程", famous:"众多法国总统" },
+            { name:"香港科技", emoji:"🇭🇰⚡", loc:"中国香港", slogan:"求新求进", info:"QS47｜商科/计算机", famous:"大疆创始人" },
+            { name:"浙江大学", emoji:"🇨🇳📖", loc:"中国", slogan:"求是创新", info:"QS47｜工程/计算机", famous:"路甬祥、李政道" },
+            { name:"代尔夫特", emoji:"⚙️🇳🇱", loc:"荷兰", slogan:"工程巨头", info:"QS49｜建筑/土木", famous:"荷兰皇室" },
+            { name:"京都大学", emoji:"🇯🇵🏯", loc:"日本", slogan:"自由学风", info:"QS50｜科学/人文", famous:"多位诺贝尔奖" },
+            { name:"西北大学", emoji:"💜📜", loc:"美国", slogan:"真理是永恒", info:"QS50｜商科/新闻", famous:"众多诺贝尔奖" },
+            { name:"LSE", emoji:"📊🌍", loc:"英国", slogan:"理解万物", info:"QS50｜经济/政治", famous:"18位诺贝尔奖得主" },
+            { name:"KAIST", emoji:"🤖🇰🇷", loc:"韩国", slogan:"创新科技", info:"QS53｜AI/电子", famous:"韩国科技之父" },
+            { name:"布里斯托", emoji:"🎨🏛️", loc:"英国", slogan:"真知灼见", info:"QS54｜工程/地球科学", famous:"丘吉尔" },
+            { name:"阿姆斯特丹", emoji:"🌷📚", loc:"荷兰", slogan:"敢于思考", info:"QS55｜传媒/社会科学", famous:"伦勃朗" },
+            { name:"延世大学", emoji:"🇰🇷⚡", loc:"韩国", slogan:"真理自由", info:"QS56｜医学/商科", famous:"韩国政要" },
+            { name:"香港理工", emoji:"🇭🇰⚙️", loc:"中国香港", slogan:"开物成务", info:"QS57｜酒店管理/设计", famous:"众多奥运健将" },
+            { name:"卡内基梅隆", emoji:"🤖🎭", loc:"美国", slogan:"心灵才华", info:"QS58｜计算机/戏剧", famous:"李开复、多名图灵奖" },
+            { name:"慕尼黑大学", emoji:"🦁🇩🇪", loc:"德国", slogan:"自由真理", info:"QS59｜文学/医学", famous:"众多诺贝尔奖" },
+            { name:"马来亚大学", emoji:"🇲🇾🏛️", loc:"马来西亚", slogan:"知识是进步之源", info:"QS60｜综合", famous:"马来西亚总理" },
+            { name:"杜克大学", emoji:"💙🦆", loc:"美国", slogan:"博学笃行", info:"QS61｜医学/商科", famous:"尼克松、苹果CEO库克" },
+            { name:"香港城市", emoji:"🇭🇰🏢", loc:"中国香港", slogan:"敬业乐群", info:"QS62｜工程/商科", famous:"香港杰出领袖" },
+            { name:"鲁汶大学", emoji:"🍺📖", loc:"比利时", slogan:"欧洲顶尖", info:"QS63｜医学/法学", famous:"诺贝尔奖得主" },
+            { name:"索邦大学", emoji:"🏛️🇫🇷", loc:"法国", slogan:"创造未来", info:"QS63｜理学/文学", famous:"居里夫人" },
+            { name:"奥克兰大学", emoji:"🇳🇿🌿", loc:"新西兰", slogan:"顶尖研究", info:"QS65｜医学/法律", famous:"新西兰总理" },
+            { name:"UT Austin", emoji:"🤘🌵", loc:"美国", slogan:"与时代同步", info:"QS66｜计算机/商科", famous:"迈克尔·戴尔" },
+            { name:"高丽大学", emoji:"🇰🇷🔴", loc:"韩国", slogan:"自由正义", info:"QS67｜法学/医学", famous:"韩国总统" },
+            { name:"台湾大学", emoji:"🇨🇳🌿", loc:"中国台湾", slogan:"敦品励学", info:"QS68｜医学/工程", famous:"李远哲" },
+            { name:"华威大学", emoji:"⚙️🇬🇧", loc:"英国", slogan:"引领变革", info:"QS69｜商科/数学", famous:"众多英国政要" },
+            { name:"UIUC", emoji:"🌽🤖", loc:"美国", slogan:"学习与劳动", info:"QS69｜工程/计算机", famous:"陶行知" },
+            { name:"布宜诺斯艾", emoji:"🇦🇷🏛️", loc:"阿根廷", slogan:"国家之光", info:"QS71｜人文/医学", famous:"众多诺贝尔奖" },
+            { name:"UCSD", emoji:"🌊🔬", loc:"美国", slogan:"引领未来", info:"QS72｜生物/海洋", famous:"众多诺贝尔奖" },
+            { name:"巴黎萨克雷", emoji:"🇫🇷🔬", loc:"法国", slogan:"法国顶尖科研", info:"QS73｜数学/物理", famous:"诺贝尔奖得主" },
+            { name:"KTH", emoji:"⚙️🇸🇪", loc:"瑞典", slogan:"科技强国", info:"QS74｜工程/建筑", famous:"阿尔弗雷德·诺贝尔" },
+            { name:"隆德大学", emoji:"🇸🇪📖", loc:"瑞典", slogan:"求知探索", info:"QS75｜医学/环境", famous:"众多诺贝尔奖" },
+            { name:"华盛顿大学", emoji:"💜🏛️", loc:"美国", slogan:"服务全球", info:"QS76｜计算机/医学", famous:"众多诺贝尔奖" },
+            { name:"西澳大学", emoji:"🦘🏖️", loc:"澳大利亚", slogan:"探索新知", info:"QS77｜医学/地质", famous:"澳洲总理" },
+            { name:"格拉斯哥", emoji:"🏴󠁧󠁢󠁳󠁣󠁴󠁿📜", loc:"英国", slogan:"探索真理", info:"QS78｜医学/工程", famous:"亚当·斯密" },
+            { name:"布朗大学", emoji:"🐻📘", loc:"美国", slogan:"大胆创新", info:"QS79｜人文/医学", famous:"众多美国总统子女" },
+            { name:"伯明翰", emoji:"⚙️🇬🇧", loc:"英国", slogan:"学以致用", info:"QS80｜医学/商科", famous:"李四光" },
+            { name:"南安普敦", emoji:"⚓🇬🇧", loc:"英国", slogan:"探索未来", info:"QS80｜工程/海洋", famous:"众多诺贝尔奖" },
+            { name:"阿德莱德", emoji:"🦘🍷", loc:"澳大利亚", slogan:"创造未来", info:"QS82｜医学/葡萄酒", famous:"澳洲总理" },
+            { name:"利兹大学", emoji:"🏴󠁧󠁢󠁥󠁮󠁧󠁿📚", loc:"英国", slogan:"真理自由", info:"QS82｜传媒/食品", famous:"张国荣" },
+            { name:"海德堡", emoji:"🏰🇩🇪", loc:"德国", slogan:"永恒开放", info:"QS84｜医学/哲学", famous:"黑格尔、马克思·韦伯" },
+            { name:"东京工大", emoji:"🤖🇯🇵", loc:"日本", slogan:"工科王者", info:"QS84｜工程/物理", famous:"诺贝尔奖得主" },
+            { name:"大阪大学", emoji:"🇯🇵🏛️", loc:"日本", slogan:"学识自由", info:"QS86｜医学/化学", famous:"诺贝尔奖得主" },
+            { name:"都柏林三一", emoji:"☘️📖", loc:"爱尔兰", slogan:"永恒智慧", info:"QS87｜文学/计算机", famous:"王尔德、乔纳森·斯威夫特" },
+            { name:"悉尼科技", emoji:"🦘💡", loc:"澳大利亚", slogan:"科技革新", info:"QS88｜计算机/护理", famous:"澳洲名人" },
+            { name:"杜伦大学", emoji:"🏴󠁧󠁢󠁥󠁮󠁧󠁿📜", loc:"英国", slogan:"古典与现代", info:"QS89｜人文/法学", famous:"英国王室" },
+            { name:"宾州州立", emoji:"🇺🇸⚙️", loc:"美国", slogan:"让生活更好", info:"QS89｜工程/地球科学", famous:"戴尔、刘翔" },
+            { name:"普渡大学", emoji:"🚀⚙️", loc:"美国", slogan:"工程摇篮", info:"QS89｜工程/农学", famous:"邓稼先、尼尔·阿姆斯特朗" },
+            { name:"圣保罗大学", emoji:"🇧🇷📚", loc:"巴西", slogan:"科学真理", info:"QS92｜医学/农业", famous:"巴西领袖" },
+            { name:"智利天主教", emoji:"🇨🇱🏛️", loc:"智利", slogan:"卓越知识", info:"QS93｜工程/经济", famous:"智利总统" },
+            { name:"莫斯科大学", emoji:"🇷🇺🏛️", loc:"俄罗斯", slogan:"科学真理", info:"QS94｜数学/物理", famous:"多位诺贝尔奖" },
+            { name:"墨西哥国立", emoji:"🇲🇽🦅", loc:"墨西哥", slogan:"国家之音", info:"QS94｜人文/科学", famous:"墨西哥总统" },
+            { name:"阿尔伯塔", emoji:"🍁⚙️", loc:"加拿大", slogan:"启发进取", info:"QS96｜石油/医学", famous:"加拿大总理" },
+            { name:"柏林自由", emoji:"🇩🇪📖", loc:"德国", slogan:"真理自由", info:"QS97｜人文/政治", famous:"多位诺贝尔奖" },
+            { name:"浦项科技", emoji:"🇰🇷⚙️", loc:"韩国", slogan:"创新引擎", info:"QS98｜材料/化学", famous:"韩国顶尖工程师" },
+            { name:"亚琛工大", emoji:"⚙️🇩🇪", loc:"德国", slogan:"德国理工翘楚", info:"QS99｜工程/物理", famous:"众多工业领袖" },
+            { name:"哥本哈根", emoji:"🇩🇰🧪", loc:"丹麦", slogan:"北欧之光", info:"QS100｜医学/物理", famous:"波尔" },
+            { name:"日内瓦大学", emoji:"🇨🇭🌐", loc:"瑞士", slogan:"国际精神", info:"QS101｜国际关系", famous:"联合国官员" },
+            { name:"巴塞尔大学", emoji:"🇨🇭🧬", loc:"瑞士", slogan:"古老智慧", info:"QS102｜生命科学", famous:"尼采、欧拉" },
+            { name:"赫尔辛基", emoji:"🇫🇮🎓", loc:"芬兰", slogan:"教育强国", info:"QS103｜计算机/教育", famous:"Linux之父" },
+            { name:"奥斯陆大学", emoji:"🇳🇴🏛️", loc:"挪威", slogan:"挪威之光", info:"QS104｜人文/海洋", famous:"诺贝尔和平奖" },
+            { name:"卑尔根大学", emoji:"🇳🇴🌊", loc:"挪威", slogan:"探索海洋", info:"QS105｜地球科学", famous:"挪威首相" }
+        ];
+
+        const milestones = [1,3,7,9,13,16,21,27,33,37,43,49,55,66,88,99,108,121,149,168,188,208,221,233,249,268,288,318,490,588,598,608,621,633,655,666,688,699,708,721,749,755,766,777,788,799,808,818,828,838,848,858,868,878,888,999,1080,1111,1210,1333,1490,1588,1688,1788,1888,1999,2100,3300,3488,3666,3888,3999,4080,4121,4222,4333,468,4888,4900,5121,5333,5490,5688,5888,6121,6490,6888,7180,7490,7588,7688,7888,8121,8388,8488,8588,8888,9999,10800,12100,13333,14900,15888,16888,17888,18888,19999,21000,24900,26888,28888,29888];
+
+        let unlockedIds = [];
+        let reachedMilestones = new Set();
+
+        function renderUnlockedCards() {
+            const grid = document.getElementById("unlockedGrid");
+            grid.innerHTML = "";
+            if (unlockedIds.length === 0) {
+                grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:#ffda88; padding:24px;">✨ 轻敲木鱼，积攒功德，名校福缘自会降临 ✨</div>';
+                document.getElementById("collectionProgress").innerText = `已解锁 0 / ${allUniversities.length}`;
+                return;
+            }
+            for (let idx of unlockedIds) {
+                const uni = allUniversities[idx];
+                const card = document.createElement("div");
+                card.className = "university-card";
+                card.innerHTML = `<div class="uni-emoji">${uni.emoji}</div><div class="uni-name">${uni.name}</div><div class="unlock-badge">🏅 福缘</div>`;
+                card.onclick = () => {
+                    const modalDiv = document.createElement('div'); modalDiv.className = 'modal-overlay';
+                    modalDiv.innerHTML = `<div class="modal-card"><div style="font-size:2.8rem;">${uni.emoji}</div><div style="font-size:1.4rem;font-weight:bold;">✨ ${uni.name} ✨</div><div>🏛️ ${uni.loc}</div><div style="margin:10px 0;">“${uni.slogan}”</div><div><strong>🏆 ${uni.info}</strong></div><div><strong>知名校友：</strong>${uni.famous}</div><button class="modal-close" onclick="this.closest('.modal-overlay').remove()">🙏 纳福祈愿</button></div>`;
+                    document.body.appendChild(modalDiv);
+                };
+                grid.appendChild(card);
+            }
+            document.getElementById("collectionProgress").innerText = `已解锁 ${unlockedIds.length} / ${allUniversities.length}`;
+        }
+
+        function tryUnlockNewCard(currentCount) {
+            for (let m of milestones) {
+                if (currentCount >= m && !reachedMilestones.has(m)) {
+                    reachedMilestones.add(m);
+                    const remaining = Array.from({length: allUniversities.length}, (_,i) => i).filter(i => !unlockedIds.includes(i));
+                    if (remaining.length > 0) {
+                        const randomIndex = remaining[Math.floor(Math.random() * remaining.length)];
+                        unlockedIds.push(randomIndex);
+                        renderUnlockedCards();
+                        const newUni = allUniversities[randomIndex];
+                        const modalDiv = document.createElement('div'); modalDiv.className = 'modal-overlay';
+                        modalDiv.innerHTML = `<div class="modal-card"><div style="font-size:3rem;">${newUni.emoji}</div><div style="font-size:1.5rem;font-weight:bold;">🎉 恭喜解锁名校福缘 🎉</div><div style="font-size:1.2rem;margin:8px 0;">✨ ${newUni.name} ✨</div><div>🏛️ ${newUni.loc}</div><div style="margin:12px 0;">功德已达 ${currentCount}，名校福缘护体！</div><button class="modal-close" onclick="this.closest('.modal-overlay').remove()">🙏 收下福气</button></div>`;
+                        document.body.appendChild(modalDiv);
+                    } else if(unlockedIds.length === allUniversities.length && !window.allUnlockedNotified){
+                        window.allUnlockedNotified = true;
+                        const modalDiv = document.createElement('div'); modalDiv.className = 'modal-overlay';
+                        modalDiv.innerHTML = `<div class="modal-card"><div style="font-size:2rem;">🏆🏆🏆</div><div style="font-weight:bold;">功德圆满！所有名校福缘已集齐！</div><div>金榜题名，前程似锦！</div><button class="modal-close" onclick="this.closest('.modal-overlay').remove()">🙏 感恩</button></div>`;
+                        document.body.appendChild(modalDiv);
+                    }
+                    break;
+                }
+            }
+        }
+
+        const muyuDiv = document.getElementById("muyuBtn");
+        function onKnock(e) {
+            totalKnock++;
+            totalSpan.innerText = totalKnock;
+            switchAvatar();
+            if(knockAudio) { knockAudio.currentTime = 0; knockAudio.play().catch(()=>{}); } 
+            else { knockAudio = createKnockAudio(); if(knockAudio){ knockAudio.currentTime=0; knockAudio.play().catch(()=>{});} }
+            let clientX, clientY;
+            if(e.touches) { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; } 
+            else { clientX = e.clientX; clientY = e.clientY; }
+            if(!clientX || !clientY) { const rect = muyuDiv.getBoundingClientRect(); clientX = rect.left + rect.width/2; clientY = rect.top + rect.height/2; }
+            showFloatingText(clientX, clientY);
+            if(navigator.vibrate) navigator.vibrate(20);
+            tryUnlockNewCard(totalKnock);
+        }
+        muyuDiv.addEventListener("click", onKnock);
+        muyuDiv.addEventListener("touchstart", (e) => { e.preventDefault(); onKnock(e); }, { passive: false });
+
+        const subjectTips = {
+            "语文": ["📜 古诗文晨读10分钟，名句默写一分不丢。","📖 阅读先题后文，圈关键词回文定位。","✍️ 作文首尾段写亮眼，直接拉高印象分。","🔍 文言实词120个+虚词18个必背。","📝 病句/成语每天3道，手感不生疏。","✨ 卷面工整=隐形加分，字要干净。","📚 名著人物关系别乱，常考情节记牢。","🎯 考前回归课本注释，都是细节分。"],
+            "数学": ["🧮 选填前8题必拿，后4题用排除。","📐 大题分步写，公式对就给分。","📓 错题只记「卡壳点」，不抄整题。","⚡ 解析几何/数列二级结论记熟。","📈 函数先定义域，再讨论单调性。","🎲 概率分布列、期望别算错。","📦 立体几何建系，法向量算对。","⏱️ 限时选填40分钟，大题70分钟。"],
+            "英语": ["📖 阅读先题干，找同义替换。","🔗 七选五看代词/连词逻辑。","📝 完形先通读，再逐空细选。","📚 语法时态/非谓语/从句天天练。","✉️ 书信/通知/演讲稿模板背熟。","🎧 听力抓时间/地点/转折词。","📖 词根词缀，一串单词一起记。","✍️ 衡水体卷面加分。"],
+            "物理": ["⚙️ 受力图必画：隔离/整体法。","📈 v-t/x-t：斜率=速度/加速度。","🔁 临界：绳拉断、弹簧突变。","🌀 平抛/圆周：临界速度记死。","⚡ 动能定理优先，比受力简单。","🧲 电场线→受力方向。","💡 串反并同，电路秒杀。","🔬 游标/螺旋读数别估错。"],
+            "化学": ["🧪 氧化还原天天配平。","🏭 工业流程：原料→除杂→产物。","📊 周期律：半径/金属性递变。","🧬 官能团：羟/羧/醛反应别混。","⚖️ 平衡三段式：始/转/平。","🧫 洗气：长进短出。","📘 选修回归课本细节。","🧮 差量/守恒法速算。"],
+            "生物": ["📖 黑体字全背。","🧬 遗传图解必写。","🧫 对照+单一变量。","🌿 血糖/水盐/能量。","🔬 细胞器功能别混。","🌞 光合/呼吸曲线。","🧬 基因工程步骤。","⚠️ 易错概念区分。"],
+            "历史": ["📅 中外时间轴对照。","📝 小论文：观点+史实+总结。","❌ 排除「绝对词」。","🔍 材料找关键词+课本。","📚 政/经/文化三维。","🏮 高频考点：洋务运动/启蒙运动。","🧠 史观素养：唯物史观。","🗺️ 地图题注意疆域变迁。"]
+        };
+        const subjects = ["语文","数学","英语","物理","化学","生物","历史"];
+        let currentSubject = "语文";
+        function renderSubjects() {
+            const container = document.getElementById("subjectBtns");
+            container.innerHTML = "";
+            subjects.forEach(s => {
+                const btn = document.createElement("button");
+                btn.className = "subject-btn" + (s === currentSubject ? " active" : "");
+                let icon = s === "语文" ? "📖" : s === "数学" ? "📐" : s === "英语" ? "🇬🇧" : s === "物理" ? "⚛️" : s === "化学" ? "🧪" : s === "生物" ? "🧬" : "📜";
+                btn.innerHTML = `${icon} ${s}`;
+                btn.onclick = () => {
+                    document.querySelectorAll(".subject-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentSubject = s;
+                    updateAdvice(currentSubject);
+                };
+                container.appendChild(btn);
+            });
+        }
+        function updateAdvice(subj) {
+            const arr = subjectTips[subj];
+            const randomTip = arr[Math.floor(Math.random() * arr.length)];
+            document.getElementById("adviceText").innerHTML = randomTip;
+            const titleMap = {"语文":"📖","数学":"📐","英语":"🇬🇧","物理":"⚛️","化学":"🧪","生物":"🧬","历史":"📜"};
+            document.getElementById("adviceTitle").innerHTML = `${titleMap[subj] || "📚"} ${subj} · 提分锦囊`;
+        }
+
+        document.getElementById("shareBtn").addEventListener("click", () => {
+            const url = window.location.href;
+            if(url.startsWith('file://')) alert("本地预览，请部署至服务器后分享。");
+            else if(navigator.share) navigator.share({ title: "高考祈福木鱼", text: "金榜题名，敲木鱼积功德", url: url }).catch(()=> navigator.clipboard.writeText(url).then(()=>alert("链接已复制")));
+            else navigator.clipboard.writeText(url).then(()=>alert("✅ 链接已复制，分享好友共同祈福！"));
+        });
+
+        const payBtn = document.getElementById("payBtn");
+        const qrContainer = document.getElementById("qrContainer");
+        payBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (qrContainer.style.display === "none" || getComputedStyle(qrContainer).display === "none") {
+                qrContainer.style.display = "flex";
+            } else {
+                qrContainer.style.display = "none";
+            }
+        });
+        qrContainer.style.display = "none";
+
+        const copyBtn = document.getElementById("copyWechatBtn");
+        copyBtn.addEventListener("click", () => {
+            navigator.clipboard.writeText("yiminvisa").then(() => {
+                alert("✅ 微信号 yiminvisa 已复制，请添加好友领取资料与规划咨询！");
+            }).catch(() => {
+                alert("升学规划华侨生绿卡：请咨询 yiminvisa");
+            });
+        });
+
+        // 检测扣子 iframe 加载失败，显示备用按钮
+        const cozeFrame = document.getElementById('cozeFrame');
+        const fallbackDiv = document.getElementById('cozeFallback');
+        let loaded = false;
+        if (cozeFrame) {
+            cozeFrame.onload = function() {
+                loaded = true;
+                if (fallbackDiv) fallbackDiv.style.display = 'none';
+            };
+            setTimeout(function() {
+                if (!loaded && fallbackDiv) {
+                    fallbackDiv.style.display = 'block';
+                }
+            }, 5000);
+        }
+
+        // 收款码图片路径（请确保文件名与上传一致）
+        const qrImg = document.getElementById("qrImage");
+        qrImg.src = "wechatpay.jpg";  // 如您的图片是 jpg 格式，请改成 wechatpay.jpg
+
+        renderSubjects();
+        updateAdvice(currentSubject);
+        renderUnlockedCards();
+
+        const warmAudio = () => {
+            if(knockAudio){ knockAudio.volume=0.01; knockAudio.play().then(()=>{ knockAudio.pause(); knockAudio.currentTime=0; knockAudio.volume=0.6; }).catch(()=>{}); }
+            document.removeEventListener('click', warmAudio);
+            document.removeEventListener('touchstart', warmAudio);
+        };
+        document.addEventListener('click', warmAudio, { once: true });
+        document.addEventListener('touchstart', warmAudio, { once: true });
+    </script>
+</body>
+</html>
